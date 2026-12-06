@@ -2,93 +2,296 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HW2 - Super Resolution</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HW2 - Super Resolution</title>
 
-    <style>
-        body {
-            font-family: Arial, "Microsoft JhengHei", sans-serif;
-            margin: 0;
-            padding: 30px;
-            background-color: #f5f6f8;
-            color: #333;
-        }
+<style>
+    * {
+        box-sizing: border-box;
+    }
 
-        header {
-            text-align: center;
-            padding: 35px 15px;
-            background-color: #26364a;
-            color: white;
-            border-radius: 10px;
-            margin-bottom: 30px;
-        }
+    body {
+        margin: 0;
+        font-family: Arial, "Microsoft JhengHei", sans-serif;
+        background: #f4f6f9;
+        color: #303846;
+        line-height: 1.7;
+    }
 
-        header h1 {
-            margin-bottom: 10px;
-        }
+    header {
+        background: #26364a;
+        color: white;
+        text-align: center;
+        padding: 45px 20px;
+    }
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
+    header h1 {
+        margin: 0 0 8px;
+        font-size: 30px;
+    }
 
-        .section {
-            background-color: white;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 10px;
-        }
+    header p {
+        margin: 0;
+        color: #d6deea;
+    }
 
-        .section h2 {
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 10px;
-        }
+    .container {
+        max-width: 1150px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
 
-        .note {
-            color: #666;
-            line-height: 1.8;
-        }
+    .intro, .image-section {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
 
-        footer {
-            text-align: center;
-            color: #888;
-            padding: 20px;
-        }
-    </style>
+    h2 {
+        border-bottom: 2px solid #e5e9ef;
+        padding-bottom: 10px;
+        margin-top: 0;
+    }
+
+    h3 {
+        margin-top: 25px;
+        color: #344b68;
+    }
+
+    .description {
+        color: #687386;
+    }
+
+    .image-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+    }
+
+    .image-card {
+        border: 1px solid #e5e9ef;
+        border-radius: 8px;
+        padding: 12px;
+        background: #fff;
+    }
+
+    .image-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 5px;
+        cursor: zoom-in;
+    }
+
+    .image-card a {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .image-card a:hover {
+        opacity: 0.85;
+    }
+
+    .image-name {
+        text-align: center;
+        font-size: 14px;
+        margin-top: 8px;
+        color: #46566d;
+    }
+
+    .method-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+    }
+
+    .method-link {
+        display: block;
+        padding: 12px;
+        border: 1px solid #e1e6ed;
+        border-radius: 7px;
+        color: #344b68;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .method-link:hover {
+        background: #f0f4f8;
+    }
+
+    details {
+        margin-top: 18px;
+        border-top: 1px solid #e5e9ef;
+        padding-top: 15px;
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: bold;
+        color: #344b68;
+    }
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        color: #8791a0;
+        font-size: 13px;
+    }
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Image Processing - HW2</h1>
-        <p>Super Resolution</p>
-    </header>
+<header>
+    <h1>Image Processing - HW2</h1>
+    <p>Super Resolution Experimental Results</p>
+</header>
 
-    <div class="container">
+<div class="container">
 
-        <div class="section">
-            <h2>About This Project</h2>
-            <p class="note">
-                This website presents the results of the Super Resolution
-                experiments, including different interpolation methods,
-                image comparisons, and evaluation results.
-            </p>
+    <section class="intro">
+        <h2>About This Project</h2>
+        <p class="description">
+            This website presents the experimental results of image
+            super-resolution using six different methods:
+            Nearest Neighbor, Bilinear, Bicubic, Lanczos3, NEDI,
+            and Iterative Back-Projection (IBP).
+        </p>
+        <p class="description">
+            Click any image to view its full-resolution version.
+        </p>
+    </section>
+
+    <div id="gallery"></div>
+
+</div>
+
+<footer>
+    Image Processing HW2 - Super Resolution
+</footer>
+
+<script>
+const images = [
+    { id: "01_Astronaut", name: "Astronaut" },
+    { id: "02_Coffee", name: "Coffee" },
+    { id: "03_Chelsea_Cat", name: "Chelsea Cat" },
+    { id: "04_Rocket", name: "Rocket" },
+    { id: "05_Hubble_Deep_Field", name: "Hubble Deep Field" }
+];
+
+const methods = [
+    "Nearest",
+    "Bilinear",
+    "Bicubic",
+    "Lanczos3",
+    "NEDI",
+    "IBP"
+];
+
+// Encode each folder/file name separately
+// so that spaces and special characters work in URLs.
+function imagePath(path) {
+    return path.split("/").map(encodeURIComponent).join("/");
+}
+
+function imageCard(path, title) {
+    const url = imagePath(path);
+
+    return `
+        <div class="image-card">
+            <a href="${url}" target="_blank" rel="noopener">
+                <img src="${url}" alt="${title}" loading="lazy">
+                <div class="image-name">${title}</div>
+            </a>
         </div>
+    `;
+}
 
-        <div class="section">
-            <h2>Experimental Images</h2>
-            <p class="note">
-                Experimental images will be displayed here.
-                You can click each image to view its full-resolution version.
-            </p>
-        </div>
+function createGallery() {
+    const gallery = document.getElementById("gallery");
 
-    </div>
+    images.forEach((item) => {
+        let html = `
+            <section class="image-section">
+                <h2>${item.name}</h2>
 
-    <footer>
-        Image Processing HW2 - Super Resolution
-    </footer>
+                <h3>Original Images</h3>
+                <div class="image-grid">
+        `;
+
+        html += imageCard(
+            `Original&result_image/LR/${item.id}.png`,
+            "LR Input"
+        );
+
+        html += imageCard(
+            `Original&result_image/HR( x2)/${item.id}.png`,
+            "HR Reference (2X)"
+        );
+
+        html += imageCard(
+            `Original&result_image/HR( x4)/${item.id}.png`,
+            "HR Reference (4X)"
+        );
+
+        html += `</div>`;
+
+        [2, 4].forEach((scale) => {
+            const folder = `Original&result_image/Results/${scale}x/${item.id}`;
+
+            html += `
+                <h3>${scale}X Results</h3>
+
+                <div class="image-grid">
+            `;
+
+            html += imageCard(
+                `${folder}/${item.id}_Comparison_${scale}x.png`,
+                `${scale}X Comparison`
+            );
+
+            html += imageCard(
+                `${folder}/${item.id}_Difference_Comparison_${scale}x.png`,
+                `${scale}X Difference Comparison`
+            );
+
+            html += `</div>`;
+
+            html += `
+                <details>
+                    <summary>View Individual Methods and Difference Images</summary>
+                    <div class="method-list" style="margin-top:15px;">
+            `;
+
+            methods.forEach((method) => {
+                const resultFile = `${method}_${scale}x.png`;
+                const diffFile = `${method}_Difference_${scale}x.png`;
+
+                html += `
+                    <div class="image-card">
+                        ${imageCard(`${folder}/${resultFile}`, `${method} (${scale}X)`)}
+                        ${imageCard(`${folder}/${diffFile}`, `${method} Difference (${scale}X)`)}
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </details>
+            `;
+        });
+
+        html += `</section>`;
+        gallery.innerHTML += html;
+    });
+}
+
+createGallery();
+</script>
 
 </body>
 </html>
