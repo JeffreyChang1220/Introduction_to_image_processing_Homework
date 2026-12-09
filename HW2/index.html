@@ -288,7 +288,82 @@ function createGallery() {
         html += `</section>`;
         gallery.innerHTML += html;
     });
+
+    // Spatial and Frequency Filtering Results
+    const sfFolder = "Original&result_image/Spatial_Frequency_Results";
+    const sfMethods = ["Nearest", "Bilinear", "Bicubic"];
+
+    let sfHtml = `
+        <section class="image-section">
+            <h2>Spatial and Frequency Domain Filtering</h2>
+
+            <p class="description">
+                Comparison of MATLAB imresize, Spatial Filtering,
+                and Frequency Filtering using Zero-interleaving.
+                Experiments include Nearest Neighbor, Bilinear,
+                and Bicubic interpolation at 2X and 4X scales.
+            </p>
+    `;
+
+    [2, 4].forEach((scale) => {
+
+        sfHtml += `
+            <h3>${scale}X Results</h3>
+        `;
+
+        sfMethods.forEach((method) => {
+
+            const comparisonFile =
+                `${method}_${scale}x_Comparison.png`;
+
+            sfHtml += `
+                <h3>${method}</h3>
+
+                <div class="image-grid">
+                    ${imageCard(
+                        `${sfFolder}/${comparisonFile}`,
+                        `${method} - ${scale}X Comparison`
+                    )}
+                </div>
+
+                <details>
+                    <summary>View Individual Results</summary>
+
+                    <div class="image-grid" style="margin-top:15px;">
+            `;
+
+            const resultTypes = [
+                ["imresize", "MATLAB imresize"],
+                ["Spatial", "Spatial Filter"],
+                ["Frequency", "Frequency Filter"]
+            ];
+
+            resultTypes.forEach((item) => {
+
+                const fileName =
+                    `${method}_${scale}x_${item[0]}.png`;
+
+                sfHtml += imageCard(
+                    `${sfFolder}/${fileName}`,
+                    `${item[1]} - ${scale}X`
+                );
+
+            });
+
+            sfHtml += `
+                    </div>
+                </details>
+            `;
+
+        });
+
+    });
+
+    sfHtml += `</section>`;
+
+    gallery.innerHTML += sfHtml;
 }
+
 
 createGallery();
 </script>
