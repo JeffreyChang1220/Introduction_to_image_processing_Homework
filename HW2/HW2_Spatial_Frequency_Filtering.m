@@ -9,35 +9,24 @@ clc;
 close all;   
 
 
-%% 1. 尋找資料夾位置
+%% 1. Find dataset folders
+% 確認影像資料夾的位置。
 
+% Find the folder where this MATLAB script is located
+scriptFolder = fileparts(mfilename('fullpath'));
 
-if isfolder(fullfile(pwd, 'LR'))
+% Dataset folder
+dataRoot = fullfile(scriptFolder, 'Original&result_image');
 
-    dataRoot = pwd;
-
-elseif isfolder(fullfile(pwd, 'HW2_Super_Resolution', 'LR'))
-
-    dataRoot = fullfile(pwd, 'HW2_Super_Resolution');
-
-elseif isfolder(fullfile(pwd, 'HW2_Super_Resolution', ...
-        'HW2_Super_Resolution', 'LR'))
-
-    dataRoot = fullfile(pwd, 'HW2_Super_Resolution', ...
-        'HW2_Super_Resolution');
-
-else
-    error('Cannot find the LR folder.');
-end
-
-
-LR_folder = fullfile(dataRoot, 'LR');
+% Image folders
+LR_folder  = fullfile(dataRoot, 'LR');
 HR2_folder = fullfile(dataRoot, 'HR( x2)');
 HR4_folder = fullfile(dataRoot, 'HR( x4)');
 
-
-if ~isfolder(HR2_folder) || ~isfolder(HR4_folder)
-    error('Cannot find HR( x2) or HR( x4) folder.');
+% Check whether all required folders exist
+if ~isfolder(LR_folder) || ~isfolder(HR2_folder) || ~isfolder(HR4_folder)
+    error(['Dataset folders are incomplete. Please check that ', ...
+        'Original&result_image contains LR, HR( x2), and HR( x4).']);
 end
 
 

@@ -21,7 +21,7 @@ clear; clc; close all;
 scriptFolder = fileparts(mfilename('fullpath'));
 
 % Dataset folder
-dataRoot = fullfile(scriptFolder, 'Original_image');
+dataRoot = fullfile(scriptFolder, 'Original&result_image');
 
 % Image folders
 LR_folder  = fullfile(dataRoot, 'LR');
@@ -33,6 +33,7 @@ if ~isfolder(LR_folder) || ~isfolder(HR2_folder) || ~isfolder(HR4_folder)
     error(['Dataset folders are incomplete. Please check that ', ...
         'Original&result_image contains LR, HR( x2), and HR( x4).']);
 end
+
 
 %% 2. Experiment settings
 % 設定這次要測試的圖片、放大倍率，以及各種方法使用的參數。
